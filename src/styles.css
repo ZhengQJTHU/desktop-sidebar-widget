@@ -1,0 +1,42 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { 
+            background-color: rgba(15, 23, 42, 0.90); 
+            overflow: hidden; 
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: rgba(148, 163, 184, 0.3); border-radius: 20px; }
+        .custom-scrollbar:hover::-webkit-scrollbar-thumb { background-color: rgba(148, 163, 184, 0.5); }
+        
+        .drag-region { -webkit-app-region: drag; }
+        .no-drag { -webkit-app-region: no-drag; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+        
+        @keyframes fadeOutLeft { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-20px); } }
+        .animate-fade-out { animation: fadeOutLeft 0.3s ease-in forwards; }
+
+        @keyframes pulse-border {
+            0% { border-color: rgba(249, 115, 22, 0.4); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.2); }
+            50% { border-color: rgba(249, 115, 22, 0.8); box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1); }
+            100% { border-color: rgba(249, 115, 22, 0.4); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.2); }
+        }
+        .animate-pulse-active { animation: pulse-border 2s infinite; }
+
+        input[type="time"]::-webkit-calendar-picker-indicator,
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 14px; width: 14px; border-radius: 50%; background: #3b82f6; cursor: pointer; margin-top: -5px; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #334155; border-radius: 2px; }
+        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        
+        .draggable-item { cursor: grab; }
+        .draggable-item:active { cursor: grabbing; opacity: 0.8; transform: scale(0.99); }

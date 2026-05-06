@@ -1,0 +1,7 @@
+node_modules/
+DesktopSideBar-win32-x64/
+dist/
+out/
+*.log
+.DS_Store
+.npmrc

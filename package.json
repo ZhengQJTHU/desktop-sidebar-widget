@@ -1,0 +1,28 @@
+{
+  "name": "desktop-sidebar-widget",
+  "version": "1.0.0",
+  "description": "A local-first Electron desktop sidebar widget.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "electron:dev": "set VITE_DEV_SERVER_URL=http://localhost:5173&& electron .",
+    "start": "npm run build && electron .",
+    "build": "vite build",
+    "pack": "npm run build && electron-packager . DesktopSideBar --platform=win32 --arch=x64 --overwrite --ignore=\"^/(DesktopSideBar-win32-x64|node_modules|src)(/|$)\""
+  },
+  "author": "27832",
+  "license": "MIT",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.14",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.0.10"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^42.0.0"
+  }
+}
